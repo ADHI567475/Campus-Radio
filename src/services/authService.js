@@ -1,5 +1,8 @@
+import api from "../api/axios";
+import ENDPOINTS from "../api/endpoints";
+
 const STORAGE_KEY = "campus-radio-user";
-const USERS_KEY = "campus-radio-users";
+const TOKEN_KEY = "token";
 
 // ----------------------------
 // Get Current Logged User
@@ -14,82 +17,87 @@ export async function getCurrentUser() {
 // Register
 // ----------------------------
 export async function register(formData) {
-  const users = JSON.parse(
-    localStorage.getItem(USERS_KEY) || "[]"
-  );
+  try {
+    const payload = {
+      name: formData.nickname,
+      email: formData.email,
+      password: formData.password,
+    };
 
-  const exists = users.find(
-    (u) =>
-      u.email.toLowerCase() ===
-      formData.email.toLowerCase()
-  );
+    const response = await api.post(
+      ENDPOINTS.AUTH.REGISTER,
+      payload
+    );
 
-  if (exists) {
-    throw new Error("Email already registered.");
+    if (!response.data.success) {
+      throw new Error(
+        response.data.message || "Registration failed."
+      );
+    }
+
+    const { token, user } = response.data.data;
+
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+    }
+
+    if (user) {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(user)
+      );
+    }
+
+    return user;
+  } catch (error) {
+    throw new Error(
+      error.response?.data?.message ||
+      error.message ||
+      "Registration failed."
+    );
   }
-
-  const nicknameExists = users.find(
-    (u) =>
-      u.nickname.toLowerCase() ===
-      formData.nickname.toLowerCase()
-  );
-
-  if (nicknameExists) {
-    throw new Error("Nickname already exists.");
-  }
-
-  const newUser = {
-    id: Date.now(),
-    nickname: formData.nickname,
-    email: formData.email,
-    password: formData.password, // Backend will hash later
-    gender: formData.gender,
-    interests: formData.interests,
-    role: "student",
-    verified: true,
-    joinedAt: new Date().toISOString(),
-  };
-
-  users.push(newUser);
-
-  localStorage.setItem(
-    USERS_KEY,
-    JSON.stringify(users)
-  );
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(newUser)
-  );
-
-  return newUser;
 }
 
 // ----------------------------
 // Login
 // ----------------------------
 export async function login(email, password) {
-  const users = JSON.parse(
-    localStorage.getItem(USERS_KEY) || "[]"
-  );
+  try {
+    const response = await api.post(
+      ENDPOINTS.AUTH.LOGIN,
+      {
+        email,
+        password,
+      }
+    );
 
-  const user = users.find(
-    (u) =>
-      u.email.toLowerCase() ===
-        email.toLowerCase() &&
-      u.password === password
-  );
+    if (!response.data.success) {
+      throw new Error(
+        response.data.message || "Login failed."
+      );
+    }
 
-  if (!user) {
-    throw new Error("Invalid email or password.");
+    const { token, user } = response.data.data;
+
+    if (token) {
+      localStorage.setItem(TOKEN_KEY, token);
+    }
+
+    if (user) {
+      localStorage.setItem(
+        STORAGE_KEY,
+        JSON.stringify(user)
+      );
+    }
+
+    return user;
+  } catch (error) {
+    throw new Error(
+      error.response?.data?.message ||
+      error.message ||
+      "Login failed."
+    );
   }
-
-  localStorage.setItem(
-    STORAGE_KEY,
-    JSON.stringify(user)
-  );
-
-  return user;
 }
 
 // ----------------------------
@@ -97,13 +105,14 @@ export async function login(email, password) {
 // ----------------------------
 export async function logout() {
   localStorage.removeItem(STORAGE_KEY);
+  localStorage.removeItem(TOKEN_KEY);
 }
 
 // ----------------------------
 // Forgot Password
 // ----------------------------
 export async function forgotPassword(email) {
-  console.log("Forgot Password:", email);
+  console.log("Waiting for backend:", email);
 
   return true;
 }
@@ -112,7 +121,7 @@ export async function forgotPassword(email) {
 // Verify OTP
 // ----------------------------
 export async function verifyOTP(code) {
-  console.log("OTP:", code);
+  console.log("Waiting for backend:", code);
 
   return true;
 }
@@ -121,7 +130,7 @@ export async function verifyOTP(code) {
 // Resend OTP
 // ----------------------------
 export async function resendOTP(email) {
-  console.log("Resend OTP:", email);
+  console.log("Waiting for backend:", email);
 
   return true;
 }

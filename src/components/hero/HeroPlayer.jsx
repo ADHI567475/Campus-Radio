@@ -11,18 +11,17 @@ import { useAudio } from "../../context/AudioPlayerContext";
 
 export default function HeroPlayer() {
   const {
-    playing,
-    togglePlay,
-    currentSong,
-    currentTime,
-    duration,
-    seek,
-    formatTime,
-    previousSong,
-    nextSong,
-    toggleLike,
-  } = useAudio();
-
+  playing,
+  togglePlay,
+  currentSong,
+  currentTime,
+  duration,
+  seek,
+  formatTime,
+  previousSong,
+  nextSong,
+  toggleLike,
+} = useAudio();
   return (
     <motion.div
       initial={{ opacity: 0, x: 60 }}
