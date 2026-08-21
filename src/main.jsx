@@ -3,50 +3,48 @@ import ReactDOM from "react-dom/client";
 
 import AppRoutes from "./routes/AppRoutes";
 
-import { AudioPlayerProvider } from "./context/AudioPlayerContext";
 import { DiscussionProvider } from "./context/DiscussionContext";
 import { NewsProvider } from "./context/NewsContext";
 import { LiveProvider } from "./context/LiveContext";
-
-import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
+
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./styles/theme.css";
 import "./styles/animations.css";
 import "./index.css";
 
-ReactDOM.createRoot(document.getElementById("root")).render(
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(
   <React.StrictMode>
 
-   <AuthProvider>
+    <AuthProvider>
 
-  <TooltipProvider>
+      <LiveProvider>
 
-    <LiveProvider>
+        <DiscussionProvider>
 
-      <DiscussionProvider>
-
-        <NewsProvider>
-
-          <AudioPlayerProvider>
+          <NewsProvider>
 
             <ThemeProvider>
 
-              <AppRoutes />
+              <TooltipProvider>
+
+                <AppRoutes />
+
+              </TooltipProvider>
 
             </ThemeProvider>
 
-          </AudioPlayerProvider>
+          </NewsProvider>
 
-        </NewsProvider>
+        </DiscussionProvider>
 
-      </DiscussionProvider>
+      </LiveProvider>
 
-    </LiveProvider>
+    </AuthProvider>
 
-  </TooltipProvider>
-
-</AuthProvider>
   </React.StrictMode>
 );

@@ -1,50 +1,73 @@
 import api from "../api/axios";
-import { handleRequest } from "../api/apiHandler";
+import ENDPOINTS from "../api/endpoints";
 
-const radioService = {
+// ----------------------------------------
+// Get current radio state
+// ----------------------------------------
+export async function getRadioState() {
+  const response = await api.get(
+    ENDPOINTS.RADIO.STATE
+  );
 
-  getStatus() {
-    return handleRequest(() =>
-      api.get("/radio/status")
-    );
-  },
+  return response.data;
+}
 
-  startBroadcast() {
-    return handleRequest(() =>
-      api.post("/radio/start")
-    );
-  },
+// ----------------------------------------
+// Start radio
+// Admin / RJ only
+// ----------------------------------------
+export async function startBroadcast() {
+  const response = await api.post(
+    ENDPOINTS.RADIO.START
+  );
 
-  stopBroadcast() {
-    return handleRequest(() =>
-      api.post("/radio/stop")
-    );
-  },
+  return response.data;
+}
 
-  pauseBroadcast() {
-    return handleRequest(() =>
-      api.post("/radio/pause")
-    );
-  },
+// ----------------------------------------
+// Pause radio
+// Admin / RJ only
+// ----------------------------------------
+export async function pauseBroadcast() {
+  const response = await api.post(
+    ENDPOINTS.RADIO.PAUSE
+  );
 
-  resumeBroadcast() {
-    return handleRequest(() =>
-      api.post("/radio/resume")
-    );
-  },
+  return response.data;
+}
 
-  nextSong() {
-    return handleRequest(() =>
-      api.post("/radio/next")
-    );
-  },
+// ----------------------------------------
+// Resume radio
+// Admin / RJ only
+// ----------------------------------------
+export async function resumeBroadcast() {
+  const response = await api.post(
+    ENDPOINTS.RADIO.RESUME
+  );
 
-  previousSong() {
-    return handleRequest(() =>
-      api.post("/radio/previous")
-    );
-  },
+  return response.data;
+}
 
-};
+// ----------------------------------------
+// Next song
+// Admin / RJ only
+// ----------------------------------------
+export async function nextSong() {
+  const response = await api.post(
+    ENDPOINTS.RADIO.NEXT
+  );
 
-export default radioService;
+  return response.data;
+}
+
+// ----------------------------------------
+// Previous song
+// Admin / RJ only
+// ----------------------------------------
+export async function previousSong() {
+  const response = await api.post(
+    ENDPOINTS.RADIO.PREVIOUS
+  );
+
+  return response.data;
+}

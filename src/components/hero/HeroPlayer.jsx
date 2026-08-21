@@ -21,7 +21,24 @@ export default function HeroPlayer() {
   previousSong,
   nextSong,
   toggleLike,
+  loading,
 } = useAudio();
+
+if (loading || !currentSong) {
+  return (
+    <GlassCard>
+      <div className="flex min-h-[500px] items-center justify-center">
+        <div className="text-center">
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-white/10 border-t-violet-500" />
+
+          <p className="mt-5 text-zinc-400">
+            Connecting to Campus Radio...
+          </p>
+        </div>
+      </div>
+    </GlassCard>
+  );
+}
   return (
     <motion.div
       initial={{ opacity: 0, x: 60 }}
@@ -38,7 +55,10 @@ export default function HeroPlayer() {
 
           {/* Album */}
           <motion.img
-            src={currentSong.cover}
+            src={
+  currentSong.cover ||
+  "https://placehold.co/300x300/18181b/ffffff?text=Campus+Radio"
+}
             alt={currentSong.title}
             animate={
               playing

@@ -10,6 +10,8 @@ import Events from "../pages/events";
 import Profile from "../pages/profile";
 import Admin from "../pages/admin";
 import CampusDesk from "../pages/campusDesk";
+import CampusNews from "../pages/campusNews";
+import NewsDetails from "../pages/newsDetails";
 
 import ScrollToTop from "../components/ScrollToTop";
 
@@ -28,6 +30,15 @@ export default function AppRoutes() {
           <Route path="/discussions" element={<Discussions />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="/campus-desk" element={<CampusDesk />} />
+          <Route
+  path="/campus-news"
+  element={<CampusNews />}
+/>
+
+<Route
+  path="/campus-news/:id"
+  element={<NewsDetails />}
+/>
         </Route>
       </Routes>
     </BrowserRouter>
