@@ -7,6 +7,7 @@ import PollSection from "./components/polls/PollSection";
 import EventsSection from "./components/events/EventsSection";
 import Footer from "./components/layout/Footer";
 import Schedule from "./components/live/Schedule";
+import LiveTalkBanner from "./components/live/LiveTalkBanner";
 //import CampusFeed from "./components/home/CampusFeed";
 
 export default function App() {
@@ -14,6 +15,7 @@ export default function App() {
     <>
       {<AnimatedBackground />}
       { <Navbar /> } 
+      <LiveTalkBanner />
       <Hero />
       <LiveNow />
       <ThoughtsSection />

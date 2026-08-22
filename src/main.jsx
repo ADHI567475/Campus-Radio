@@ -8,6 +8,8 @@ import { NewsProvider } from "./context/NewsContext";
 import { LiveProvider } from "./context/LiveContext";
 import { ThemeProvider } from "./context/ThemeContext";
 import { AuthProvider } from "./context/AuthContext";
+import { AudioPlayerProvider } from "./context/AudioPlayerContext";
+import { TalkProvider } from "./context/TalkContext";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
@@ -32,7 +34,15 @@ ReactDOM.createRoot(
 
               <TooltipProvider>
 
-                <AppRoutes />
+                <AudioPlayerProvider>
+
+                  <TalkProvider>
+
+                    <AppRoutes />
+
+                  </TalkProvider>
+
+                </AudioPlayerProvider>
 
               </TooltipProvider>
 

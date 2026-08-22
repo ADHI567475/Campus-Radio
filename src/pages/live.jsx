@@ -6,6 +6,7 @@ import CurrentRJ from "../components/live/CurrentRJ";
 import SongRequest from "../components/live/SongRequest";
 import LiveStats from "../components/live/LiveStats";
 import OfflineState from "../components/live/OfflineState";
+import LiveTalkBanner from "../components/live/LiveTalkBanner";
 
 import { useLive } from "../context/LiveContext";
 
@@ -17,6 +18,8 @@ export default function Live() {
       <div className="mx-auto max-w-7xl">
 
         <LiveHeader />
+
+        <LiveTalkBanner />
 
         <div className="mt-10 grid gap-8 lg:grid-cols-3">
 
