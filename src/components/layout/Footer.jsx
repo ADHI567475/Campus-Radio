@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { Radio, Music2, ArrowRight } from "lucide-react";
 import { FaInstagram, FaLinkedin, FaEnvelope } from "react-icons/fa";
@@ -45,10 +46,10 @@ export default function Footer() {
             </button>
 
             <button
-              onClick={() => navigate("/live")}
+              onClick={() => navigate("/competitions")}
               className="flex items-center gap-2 rounded-full border border-white/10 px-8 py-4 text-white transition duration-300 hover:border-cyan-400 hover:bg-cyan-400/10 hover:text-cyan-300"
             >
-              Listen Live
+              Explore Competitions
               <ArrowRight size={18} />
             </button>
           </div>
@@ -91,10 +92,10 @@ export default function Footer() {
             <div className="mt-5 space-y-3">
 
               <button
-                onClick={() => navigate("/live")}
+                onClick={() => navigate("/competitions")}
                 className="block text-zinc-400 transition duration-300 hover:translate-x-2 hover:text-cyan-300"
               >
-                Live Radio
+                Competitions
               </button>
 
               <button
@@ -196,7 +197,7 @@ export default function Footer() {
               <button
                 onClick={() =>
                   (window.location.href =
-                    "mailto:campusradio@example.com")
+                    "mailto:campusradiosupport@gmail.com")
                 }
                 className="rounded-full bg-white/5 p-3 text-zinc-300 transition duration-300 hover:scale-110 hover:bg-violet-500 hover:text-white"
               >

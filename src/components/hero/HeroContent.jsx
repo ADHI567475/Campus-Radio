@@ -1,3 +1,4 @@
+
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import {
@@ -38,23 +39,6 @@ export default function HeroContent() {
       transition={{ duration: 0.8 }}
       className="max-w-xl lg:max-w-2xl"
     >
-      {/* Live Badge */}
-      <motion.div
-        initial={{ opacity: 0, y: -10 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.2 }}
-        className="mb-6 inline-flex items-center gap-3 rounded-full border border-red-500/20 bg-red-500/10 px-5 py-2 backdrop-blur-xl"
-      >
-        <span className="relative flex h-3 w-3">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-red-500"></span>
-          <span className="relative inline-flex h-3 w-3 rounded-full bg-red-500"></span>
-        </span>
-
-        <span className="text-sm font-semibold tracking-wide text-red-300">
-          LIVE NOW
-        </span>
-      </motion.div>
-
       {/* Heading */}
       <h1 className="text-5xl font-black leading-tight text-white md:text-6xl lg:text-7xl">
         Our Campus.
@@ -106,7 +90,6 @@ export default function HeroContent() {
 
       {/* Buttons */}
       <div className="mt-10 flex flex-wrap gap-4">
-
         <motion.div
           whileHover={{ scale: 1.05 }}
           whileTap={{ scale: 0.95 }}
@@ -134,7 +117,6 @@ export default function HeroContent() {
           Explore Campus
           <ArrowRight size={18} />
         </motion.button>
-
       </div>
     </motion.div>
   );

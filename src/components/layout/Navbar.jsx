@@ -4,7 +4,6 @@ import { NavLink } from "react-router-dom";
 import {
   Menu,
   X,
-  Moon,
   Music2,
   Users,
   GraduationCap,
@@ -22,7 +21,7 @@ import { useAuth } from "../../context/AuthContext";
 
 const navItems = [
   { name: "Home", path: "/" },
-  { name: "Live", path: "/live" },
+  { name: "Competitions", path: "/competitions" },
   { name: "Discussions", path: "/discussions" },
   { name: "Polls", path: "/polls" },
   { name: "Events", path: "/events" },
@@ -188,15 +187,6 @@ export default function Navbar() {
           <div className="hidden items-center gap-3 md:flex">
             <NotificationBell />
 
-            {/* Theme */}
-
-            <button
-              type="button"
-              className="rounded-full border border-white/10 bg-white/5 p-3 transition hover:bg-white/10"
-            >
-              <Moon className="h-4 w-4 text-white" />
-            </button>
-
             {/* Authentication */}
 
             {isAuthenticated ? (
@@ -217,8 +207,6 @@ export default function Navbar() {
 
                 <div className="relative flex h-11 w-11 items-center justify-center rounded-full border border-cyan-400/30 bg-gradient-to-br from-violet-600/30 to-cyan-500/30">
                   <User className="h-5 w-5 text-white" />
-
-                  {/* Online indicator */}
 
                   <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-[#0b1020] bg-emerald-400" />
                 </div>
@@ -294,16 +282,6 @@ export default function Navbar() {
 
               <NotificationBell />
 
-              {/* Theme */}
-
-              <button
-                type="button"
-                className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-3 text-white transition hover:bg-white/10"
-              >
-                <Moon size={18} />
-                Theme
-              </button>
-
               {/* Mobile Authentication */}
 
               {isAuthenticated ? (
@@ -344,7 +322,7 @@ export default function Navbar() {
                     setLoginOpen(true);
                     setIsOpen(false);
                   }}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-3 text-white transition hover:border-violet-400/40 hover:bg-white/10"
+                  className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 py-3 text-white transition hover:border-violet-400/40"
                 >
                   <User size={18} />
                   Login

@@ -19,13 +19,14 @@ import App from "../App";
 import Live from "../pages/live";
 import Discussions from "../pages/discussions";
 import Polls from "../pages/polls";
-import Events from "../pages/events";
 import Profile from "../pages/profile";
 import CampusDesk from "../pages/campusDesk";
 
 import ScrollToTop from "../components/ScrollToTop";
 import CampusNews from "../pages/campusNews";
 import NewsDetails from "../pages/newsDetails";
+import Competitions from "../pages/Competitions";
+import CompetitionSubmit from "../pages/CompetitionSubmit";
 
 export default function AppRoutes() {
   return (
@@ -57,9 +58,13 @@ export default function AppRoutes() {
           />
 
           <Route
-            path="/events"
-            element={<Events />}
-          />
+  path="/competitions"
+  element={<Competitions />}
+/>
+<Route
+  path="/competitions/submit"
+  element={<CompetitionSubmit />}
+/>
 
           <Route
             path="/profile"

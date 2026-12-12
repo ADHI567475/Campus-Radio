@@ -1,4 +1,3 @@
-import LiveHeader from "../components/live/LiveHeader";
 import NowPlaying from "../components/live/NowPlaying";
 import LiveControls from "../components/live/LiveControls";
 import LiveChat from "../components/live/LiveChat";
@@ -16,8 +15,6 @@ export default function Live() {
   return (
     <div className="min-h-screen bg-[#080B14] px-6 pt-32 pb-12">
       <div className="mx-auto max-w-7xl">
-
-        <LiveHeader />
 
         <LiveTalkBanner />
 
@@ -49,7 +46,6 @@ export default function Live() {
           </div>
 
           {/* Right */}
-
           {isLive && (
             <div className="sticky top-32 h-fit">
               <LiveChat />
